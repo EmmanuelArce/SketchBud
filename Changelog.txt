@@ -1,0 +1,50 @@
+Quill Changelog
+===============
+
+# 📜 Quill Changelog
+
+---
+
+## Version 1.8.6 — Original Features
+- Tabbed PDF Viewing  
+- Page-by-Page mode  
+- Vertical lazy rendering  
+- Logger enhancements  
+- Navigation controls  
+- Function dropdown  
+- Auto‑Redlining (initial)  
+- Bulk Renaming (initial)  
+- Theme switching (placeholder)  
+- View menu  
+- Modular architecture foundation  
+
+---
+
+## Version 1.8.7 — Architecture Expansion
+- Introduced full folder hierarchy (`core/`, `ui/`, `pdf_logic/`)  
+- Moved rendering into `pdf_logic/renderer.py`  
+- Split modules for clarity  
+- Improved AppState consistency  
+- Added placeholders for future features  
+- Began structuring README  
+
+---
+
+## Version 1.8.8 — Tool Growth
+- Drawing sidebar added (early version)  
+- Vertical mode performance improvements  
+- Table-cell redaction integrated  
+- Added combine PDFs utility  
+- Improved structure and clarity of UI elements  
+
+---
+
+## Version 1.8.9 — Documentation + Preprocessing Release
+- Added **core/preprocessing.py** (PDF → OCR pipeline)  
+- Added full documentation for **combine_pdfs**  
+- Expanded README with complete module descriptions  
+- Added Drawing Manager documentation (WIP)  
+- Finalized overall architecture map  
+- Cleaned and standardized project layout  
+
+---

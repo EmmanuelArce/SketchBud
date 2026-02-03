@@ -1,0 +1,230 @@
+# 🧠 Module-by-Module Documentation
+
+---
+
+## ▶️ main.py  
+**Purpose:**  
+Entry point for the Quill application. Initializes root UI, logger, menu bar, PDF tabs, and tool execution.
+
+**Key Responsibilities**  
+- Create Tk root window  
+- Initialize logger frame  
+- Create function dropdown & Run/Exit buttons  
+- Manage tab creation and PDF loading  
+- Dispatch tools:
+  - PDF Info  
+  - Auto‑Redlining  
+  - Bulk Renaming  
+  - Preprocessing (placeholder)  
+- Attach menu bar  
+- Manage theme (placeholder)  
+
+---
+
+## 🟩 ui/logger.py  
+**Purpose:**  
+Simple logging widget.
+
+**Exports:**  
+- `create_logger(root, state)` → `(log_box, log_message)`
+
+---
+
+## 🟩 ui/buttons.py  
+**Purpose:**  
+Creates context‑aware file/folder selection buttons based on the selected tool.
+
+Buttons:  
+- Select File  
+- Select Input Folder  
+- Select Output Folder  
+
+---
+
+## 🟩 ui/navigation.py  
+**Purpose:**  
+Navigation toolbar with:  
+- Prev / Next buttons  
+- Page entry  
+- Zoom controls  
+- View-mode toggle  
+- Scrollwheel navigation  
+
+Stores `update_nav_entries` in AppState.
+
+---
+
+## 🟩 ui/pdf_canvas.py  
+**Purpose:**  
+Main PDF display canvas featuring:  
+- Page-by-page rendering  
+- Vertical lazy rendering  
+- Zoom in/out + zoom-at-cursor  
+- Panning  
+- Drawing tools (pen, line, rectangle)  
+- Scrollbars & viewport logic  
+- Redrawing annotations after rendering  
+
+---
+
+## 🟩 ui/drawing_tools.py *(WIP)*  
+**Purpose:**  
+Overlay-based drawing system.
+
+Features:  
+- Pen  
+- Line  
+- Rectangle  
+
+Limitations (WIP):  
+- No zoom scaling  
+- Eraser incomplete  
+- No PDF export  
+- No persistence yet  
+
+---
+
+## 🟩 ui/menu_bar.py  
+**Purpose:**  
+Creates menu bar with:
+
+**File:**  
+- Open  
+- Save Processed As  
+- Restart  
+- Exit  
+
+**View:**  
+- Show/Hide Logger  
+
+**Settings:**  
+- Opens settings window  
+
+---
+
+## 🟩 ui/settings_window.py  
+**Purpose:**  
+Settings popup.
+
+Current features:  
+- Light/Dark theme chooser  
+
+---
+
+# 🧩 Core Logic Modules
+
+---
+
+## 🟧 core/state.py  
+**Purpose:**  
+Central AppState object shared across UI and logic.
+
+Tracks:  
+- PDF document  
+- Path & name  
+- Current page  
+- Zoom  
+- View mode  
+- Drawing state  
+- Input/output folders  
+- Processed files  
+- Temporary folders  
+- Rendering metadata  
+- Logger reference  
+
+---
+
+## 🟧 core/pdf_info.py  
+**Purpose:**  
+Extracts:
+
+- Total pages  
+- Sheet size per page (A/B/C/D/Letter)  
+- Count summary  
+
+Uses point→inch conversion and tolerance-based matching.
+
+---
+
+## 🟧 core/redliner.py  
+**Purpose:**  
+Auto‑Redlining engine for engineering PDFs.
+
+Capabilities:  
+- Strike-through sensitive keywords  
+- Redact target table cells  
+- Detect sheet size (B/C/D)  
+- Draw logo cross + ECO line  
+- Batch‑process folders → `_Redline.pdf` outputs  
+
+---
+
+## 🟧 core/bulk_renaming.py  
+**Purpose:**  
+Bulk renaming utility for engineering PDF filenames.
+
+Rules:  
+1. Remove `"SAT-"` prefix  
+2. Remove revision suffixes (`_A`, `_A_a`, `_A.00`, etc.)  
+3. Append `_LEGACY.pdf`  
+
+Outputs to selected output folder.
+
+---
+
+## 🟧 core/combine_pdfs.py  
+**Purpose:**  
+Robust PDF merging tool.
+
+Features:  
+- Alphabetical sorting  
+- Natural sorting (e.g., file‑2 before file‑10)  
+- Modified-time sorting  
+- Recursive mode  
+- Skip encrypted/unreadable files  
+- Output saved as:  
+
+output_folder / combined.pdf
+
+Returns output file path.
+
+---
+
+## 🟧 core/preprocessing.py  
+**Purpose:**  
+Experimental preprocessing + OCR pipeline.
+
+### `pdf_to_images()`  
+- High‑resolution rasterization (2× zoom)  
+- Convert to OpenCV images  
+- Grayscale + adaptive thresholding  
+
+### `ocr_image()`  
+- Converts to PIL  
+- Runs Tesseract OCR  
+- Returns extracted text  
+
+### `preprocess_pdf()`  
+Full pipeline: PDF => Processed Images => OCR text => [(page_indeximage,text)]
+
+Logs pipeline progress.
+
+---
+
+# 🖼 Rendering Engine
+
+---
+
+## 🟪 pdf_logic/renderer.py  
+**Purpose:**  
+Low-level rendering engine with:
+
+- Single-page render  
+- Vertical lazy-rendering system  
+- Page offset calculation  
+- Scrollregion management  
+- Rendered-image caching  
+
+Used by `ui/pdf_canvas.py`.
+
+---
